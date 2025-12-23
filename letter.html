@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thư gửi em 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(45deg, #c62828, #ff5252);
+            margin: 120px auto;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 0 30px crimson;
+            animation: pulse 2s infinite;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            clip-path: polygon(0 0, 100% 0, 50% 50%);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .letter {
+    display: none;
+    max-width: 700px;
+    margin: 50px 80px 50px auto; /* trên – phải – dưới – trái */
+    padding: 40px;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    border-radius: 20px;
+    box-shadow: 0 0 30px white;
+    font-size: 1.2em;
+    line-height: 1.8;
+}
+
+
+        .next-btn {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+    </style>
+</head>
+<body>
+<video id="introVideo" class="bg-video" autoplay muted playsinline>
+    <source src="tree3.mp4" type="video/mp4">
+</video>
+<audio autoplay loop>
+    <source src="christmas.mp3">
+</audio>
+
+<div class="snow"></div>
+<div class="falling-images"></div>
+
+<!-- 📩 PHONG THƯ -->
+<div class="envelope" id="envelope"></div>
+
+<!-- 💌 NỘI DUNG THƯ -->
+<div class="letter" id="letter">
+    <h2>Gửi em bé Minh Anh, người anh yêu ❤️</h2>
+    <p id="text"></p>
+
+    <div class="next-btn" id="nextBtn">
+        <button onclick="location.href='promise.html'">
+            Lời hứa của anh 🤍
+        </button>
+    </div>
+</div>
+
+<script src="effects.js"></script>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const textEl = document.getElementById("text");
+const nextBtn = document.getElementById("nextBtn");
+
+const content = `
+Giáng sinh này anh không thể ở bên em,
+nhưng mỗi nhịp tim anh đều dành cho em.
+
+Dù khoảng cách có thể khiến chúng ta không nhìn thấy nhau hàng ngày,
+nhưng không gì thay đổi được những cảm xúc anh dành cho em.
+Anh nhớ em nhiều hơn, trân trọng em nhiều hơn, và yêu em một cách sâu sắc hơn.
+
+Cảm ơn em, vì đã tin tưởng anh,
+vì đã kiên nhẫn và luôn ở đó trong mọi khoảnh khắc của anh.
+
+Anh biết tình yêu của chúng ta không chỉ là những lời nói ngọt ngào,
+mà là sự đồng hành, là sự tôn trọng và thấu hiểu lẫn nhau.
+Anh yêu em, và sẽ luôn như vậy. ❤️
+`;
+
+let i = 0;
+
+envelope.addEventListener("click", (e) => {
+    e.stopPropagation(); // 🔥 CỰC KỲ QUAN TRỌNG
+    envelope.style.display = "none";
+    letter.style.display = "block";
+    typeText();
+});
+
+function typeText() {
+    if (i < content.length) {
+        textEl.innerHTML += content.charAt(i) === "\n" ? "<br>" : content.charAt(i);
+        i++;
+        setTimeout(typeText, 50);
+    } else {
+        nextBtn.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

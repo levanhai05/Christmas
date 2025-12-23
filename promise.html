@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lời hứa 💍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background: radial-gradient(circle at top, #0b1a2e, #000);
+    color:white;
+}
+
+/* 🌌 ÁNH SÁNG NỀN */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.15), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,200,200,.12), transparent 45%);
+    pointer-events:none;
+}
+
+/* ❄️ TUYẾT */
+.snow{
+    position:fixed;
+    inset:0;
+    background-image:url('https://i.imgur.com/5N4KXGz.png');
+    animation:snow 30s linear infinite;
+    opacity:.6;
+    pointer-events:none;
+}
+
+@keyframes snow{
+    from{background-position:0 0;}
+    to{background-position:0 1000px;}
+}
+
+/* 💫 ICON BAY */
+.falling-images span{
+    position:fixed;
+    top:-10%;
+    animation:fall linear infinite;
+    opacity:.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* 💝 KHUNG CHÍNH */
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    padding:40px 50px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 40px rgba(255,0,0,.25);
+    animation:fadeIn 2s ease;
+}
+
+.container h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.2em;
+    margin-bottom:20px;
+    animation:pulse 2.5s infinite;
+}
+
+.container p{
+    font-size:1.1em;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+/* 🎁 NÚT */
+.container button{
+    padding:14px 35px;
+    font-size:1em;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+/* 💍 STYLE RIÊNG TRANG LỜI HỨA */
+body.promise .container{
+    box-shadow:0 0 50px rgba(255,255,255,.25);
+}
+
+body.promise h1{
+    color:#fff5e1;
+    text-shadow:0 0 25px rgba(255,220,180,.9);
+}
+
+body.promise p{
+    color:#fdfdfd;
+}
+
+body.promise button{
+    background:linear-gradient(45deg,#ffffff,#ffdcdc);
+    color:#b00000;
+    box-shadow:0 0 25px rgba(255,255,255,.9);
+}
+
+body.promise button:hover{
+    transform:scale(1.08);
+}
+
+/* ✨ HIỆU ỨNG */
+@keyframes fadeIn{
+    from{opacity:0; transform:translate(-50%,-60%);}
+    to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+@keyframes pulse{
+    0%,100%{text-shadow:0 0 15px #ffcccc;}
+    50%{text-shadow:0 0 35px #ffffff;}
+}
+/* 📦 CONTAINER CÓ VIDEO */
+.video-box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    width: 55vw;
+    max-width: 700px;
+    min-width: 320px;
+
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+
+/* 🎥 VIDEO TRONG KHUNG */
+.box-video{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50vw;          /* 👈 chỉ lấy 50% chiều ngang */
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    opacity: 0.35;
+    filter: blur(1px);
+    z-index: 1;
+    border-radius: 25px;
+}
+
+
+/* 📝 NỘI DUNG TRÊN VIDEO */
+.box-content{
+    position: relative;
+    z-index: 2;
+    padding: 45px 55px;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+    border-radius: 25px;
+}
+
+/* ✨ CHỮ NỔI HƠN */
+.box-content h1{
+    color: #fff5e1;
+    text-shadow: 0 0 25px rgba(255,220,180,.9);
+}
+
+.box-content p{
+    color: #ffffff;
+}
+
+</style>
+<body>
+
+<audio autoplay loop>
+    <source src="christmas.mp3">
+</audio>
+
+<div class="snow"></div>
+<div class="falling-images"></div>
+<video id="introVideo" class="bg-video" autoplay muted playsinline>
+    <source src="tree2.mp4" type="video/mp4">
+</video>
+<div class="container video-box">
+    <video class="box-video" autoplay muted loop playsinline>
+        <source src="tree2.mp4" type="video/mp4">
+    </video>
+
+    <div class="box-content">
+        <h1>Anh hứa ❤️</h1>
+        <p>
+            Dù xa hay gần<br>
+            Anh vẫn chọn em<br>
+            Mỗi Giáng Sinh sau này, anh muốn ở bên em ❤️<br>
+                              🎄
+        </p>
+
+        <button onclick="location.href='Love.html'">
+            Điều anh muốn nói 🤍
+        </button>
+    </div>
+</div>
+
+<script>
+    const container = document.querySelector('.falling-images');
+
+function createItem(){
+    const span = document.createElement('span');
+    span.innerHTML = Math.random() > 0.5 ? '❄️' : '🤍';
+    span.style.left = Math.random() * 100 + 'vw';
+    span.style.fontSize = (14 + Math.random() * 20) + 'px';
+    span.style.animationDuration = (6 + Math.random() * 6) + 's';
+    container.appendChild(span);
+
+    setTimeout(() => {
+        span.remove();
+    }, 12000);
+}
+
+setInterval(createItem, 300);
+
+</script>
+<script src="effects.js"></script>
+</body>
+</html>

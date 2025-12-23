@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: black; /* nền dự phòng */
+    color: white;
+    overflow: hidden;
+}
+
+/* ================= VIDEO BACKGROUND ================= */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;     /* KHÔNG MÉO */
+    z-index: -5;           /* NẰM DƯỚI TẤT CẢ */
+}
+
+/* ================= NỘI DUNG ================= */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 2s ease;
+}
+
+/* lớp phủ để chữ nổi */
+.overlay {
+    padding: 60px 40px;
+    border-radius: 25px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-size: 3em;
+    color: #ffdddd;
+    text-shadow:
+        0 0 10px red,
+        0 0 20px pink,
+        0 0 40px crimson;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px red; }
+    to { text-shadow: 0 0 30px pink; }
+}
+
+p {
+    margin-top: 20px;
+    font-size: 1.3em;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, red, crimson);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px red;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 40px pink;
+}
+
+/* ❌ XOÁ STYLE VIDEO CŨ (KHÔNG DÙNG NỮA)
+video {
+    width: 70%;
+    max-width: 700px;
+    margin-top: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px white;
+}
+*/
+
+/* ================= TUYẾT RƠI ================= */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    animation: snowFall linear infinite;
+    z-index: 1;
+}
+
+@keyframes snowFall {
+    to { transform: translateY(110vh); }
+}
+
+/* ================= ẢNH RƠI ================= */
+.falling-images img {
+    position: fixed;
+    width: 90px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px pink;
+    animation: fall linear infinite;
+    z-index: 2;
+}
+
+@keyframes fall {
+    0% { top: -15%; opacity: 1; }
+    100% { top: 120%; opacity: 0; }
+}
+
+/* ================= TIM BAY ================= */
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: heartFly 2s linear forwards;
+    color: pink;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes heartFly {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(-150px) scale(2); }
+}
+
+/* ================= SAO BĂNG ================= */
+.star {
+    position: fixed;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(white, transparent);
+    animation: starMove 1.2s linear;
+    z-index: 1;
+}
+
+@keyframes starMove {
+    to {
+        transform: translate(-300px, 300px);
+        opacity: 0;
+    }
+}
+
+/* ================= ÁNH SÁNG CHUỘT ================= */
+.cursor-light {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+.hidden {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: all 2s ease;
+}
+/* KHÔNG CHO HIỆU ỨNG CHẶN CLICK */
+.snow,
+.falling-images {
+    pointer-events: none;
+}
+
+/* PHONG THƯ LUÔN Ở TRÊN */
+.envelope {
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto;
+}
+
+/* LÁ THƯ Ở TRÊN SAU KHI MỞ */
+.letter {
+    position: relative;
+    z-index: 9999;
+}
+/* CHO PHÉP CUỘN RIÊNG TRANG THƯ */
+body {
+    overflow-y: auto !important;
+}
+
+/* THƯ CÓ THỂ CUỘN BÊN TRONG */
+.letter {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* NÚT LUÔN THẤY RÕ */
+.next-btn {
+    margin-bottom: 40px;
+}
+

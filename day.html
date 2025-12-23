@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Số ngày anh yêu em ❤️</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:black;
+}
+
+/* 🎄 VIDEO BACKGROUND */
+.bg-video{
+    position:fixed;
+    top:50%;
+    left:50%;
+    min-width:100%;
+    min-height:100%;
+    transform:translate(-50%,-50%);
+    z-index:-3;
+    filter:brightness(0.55) blur(1px);
+}
+
+/* 🌫 LỚP PHỦ */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle,rgba(0,0,0,0.2),rgba(0,0,0,0.85));
+    z-index:-2;
+}
+
+/* ❄️ TUYẾT */
+.snow{
+    position:fixed;
+    inset:0;
+    background-image:url("https://i.imgur.com/N7x8YyN.png");
+    animation:snow 20s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes snow{
+    from{background-position:0 0}
+    to{background-position:0 1000px}
+}
+
+/* ❤️ KHUNG TÌNH YÊU */
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    padding:50px 60px;
+    border-radius:30px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.08);
+    box-shadow:
+        0 0 40px rgba(255,0,0,0.5),
+        inset 0 0 25px rgba(255,255,255,0.15);
+    animation:pulse 3s infinite alternate;
+}
+
+@keyframes pulse{
+    from{box-shadow:0 0 30px crimson}
+    to{box-shadow:0 0 60px gold}
+}
+
+/* TIÊU ĐỀ */
+.container h1{
+    font-size:3em;
+    margin-bottom:15px;
+    text-shadow:0 0 15px red,0 0 35px gold;
+}
+
+/* ĐẾM NGÀY */
+.days{
+    font-size:4.5em;
+    font-weight:bold;
+    margin:25px 0;
+    color:#ffd6e5;
+    text-shadow:
+        0 0 20px pink,
+        0 0 50px crimson;
+}
+
+/* CHỮ PHỤ */
+.container p{
+    font-size:1.3em;
+    margin-bottom:30px;
+}
+
+/* 🎁 NÚT */
+button{
+    padding:15px 40px;
+    font-size:1.1em;
+    border-radius:35px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(45deg,red,gold);
+    color:white;
+    box-shadow:0 0 25px red;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.15);
+    box-shadow:0 0 50px gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 NHẠC -->
+<audio autoplay loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎄 VIDEO NỀN -->
+
+<!-- ❄️ TUYẾT -->
+<div class="snow"></div>
+
+<!-- ❤️ NỘI DUNG -->
+<div class="container">
+    <video class="bg-video" autoplay loop muted playsinline>
+    <source src="tree5.mp4" type="video/mp4">
+</video>
+    <h1>❤️ Anh đã yêu em ❤️</h1>
+
+    <div class="days" id="days">0</div>
+    <div id="time-detail" style="
+    font-size:1.5em;
+    margin-bottom:20px;
+    color:#fff;
+    text-shadow:0 0 15px pink,0 0 30px red;
+">
+    0 giờ · 0 phút · 0 giây
+</div>
+
+
+    <p>
+        ngay kể từ khi mình thuộc về nhau <br>
+        và anh sẽ còn yêu em lâu hơn thế nữa ❄️
+    </p>
+
+    <button onclick="location.href='gallery.html'">
+        Xem những lúc mình bên nhau 📸
+    </button>
+</div>
+
+<script src="effects.js"></script>
+
+<script>
+/* 🗓️ NGÀY BẮT ĐẦU YÊU – ĐỔI Ở ĐÂY NẾU CẦN */
+const startDate = new Date("2025-10-12");
+
+/* ⏳ TÍNH SỐ NGÀY */
+function countDays(){
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("days").innerText = days;
+}
+
+countDays();
+setInterval(countDays, 60000); // cập nhật mỗi phút
+</script>
+<script>
+/* ⏰ ĐẾM GIỜ – PHÚT – GIÂY */
+function countFullTime(){
+    const now = new Date();
+    const diff = now - startDate;
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / (24*3600));
+    const hours = Math.floor((totalSeconds % (24*3600)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("time-detail").innerText =
+        hours + " giờ · " + minutes + " phút · " + seconds + " giây";
+}
+
+/* CẬP NHẬT REALTIME */
+countFullTime();
+setInterval(countFullTime, 1000);
+</script>
+
+</body>
+</html>

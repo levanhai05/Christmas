@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Album của chúng ta 📸</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== NỀN GIÁNG SINH ===== */
+/* ===== TỔNG THỂ & NỀN ===== */
+body {
+    background: #050505; /* Nền tối sâu để nổi bật hiệu ứng sáng */
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Hiệu ứng mờ ảo phía sau album */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ===== KHUNG ALBUM (Glassmorphism cao cấp) ===== */
+.album-wrap {
+    position: relative;
+    padding: 60px 40px;
+    border-radius: 40px;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(255, 182, 193, 0.2);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Video nền trong khung album */
+.bg-video {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.3; /* Để không bị chói mắt */
+    z-index: -1;
+}
+
+/* ===== TIÊU ĐỀ (Hiệu ứng Neon Chảy) ===== */
+.album-title {
+    font-size: 3em;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff80ab, 0 0 30px #ff4081; }
+    to { text-shadow: 0 0 20px #fff, 0 0 30px #ff1744, 0 0 50px #d50000; }
+}
+
+/* ===== ALBUM 3D & ẢNH ===== */
+.album-3d-inner {
+    display: flex;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.album-3d-inner img {
+    width: 220px;
+    height: 350px; /* Cố định chiều cao cho đều */
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* Hiệu ứng phản chiếu gương (Reflection) */
+    -webkit-box-reflect: below 15px linear-gradient(transparent, rgba(0,0,0,0.2));
+    
+    transform: perspective(1000px) rotateY(25deg);
+}
+
+.album-3d-inner img:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.2) translateY(-20px);
+    z-index: 100;
+    border-color: #ff80ab;
+    box-shadow: 0 0 30px #ff80ab, 0 20px 50px rgba(0,0,0,0.8);
+    cursor: url('https://cdn-icons-png.flaticon.com/32/1141/1141103.png'), auto; /* Cursor hình bông tuyết */
+}
+
+/* ===== NÚT ĐỌC THƯ (Gradient sống động) ===== */
+.album-btn button {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 65, 108, 0.4);
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.album-btn button:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 65, 108, 0.6);
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+}
+
+/* ===== HIỆU ỨNG TUYẾT RƠI (Thêm vào nếu effects.js chưa có) ===== */
+.snow {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+/* ===== MODAL XEM ẢNH FULL ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 128, 171, 0.8);
+    animation: zoomIn 0.4s ease;
+    transform: none !important; /* ❗ bỏ hiệu ứng 3D */
+    cursor: zoom-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 NHẠC -->
+<audio autoplay loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+ <video class="bg-video" autoplay loop muted playsinline>
+    <source src="tree7.mp4" type="video/mp4">
+</video>
+<!-- ❄️ HIỆU ỨNG -->
+<div class="snow"></div>
+<div class="falling-images"></div>
+
+<div class="container">
+    <div class="album-wrap">
+           <video class="bg-video" autoplay loop muted playsinline>
+    <source src="tree6.mp4" type="video/mp4">
+</video>
+        <h1 class="album-title">Những khoảnh khắc bên nhau 💕</h1>
+        <p style="margin-top:15px;font-size:1.2em;color:#ffd6e5">
+            Mùa đông này có em là đủ rồi ❄️❤️
+        </p>
+<div class="modal" id="modal" onclick="closeImg()">
+    <img id="modalImg" onclick="event.stopPropagation()">
+</div>
+
+        <!-- 📸 ALBUM -->
+        <div class="album-3d">
+            <div class="album-3d-inner">
+                <img src="img7.jpg" onclick="openImg(this)">
+                <img src="img9.jpg" onclick="openImg(this)">
+                <img src="img8.jpg" onclick="openImg(this)">
+                <img src="img10.jpg" onclick="openImg(this)">
+            </div>
+        </div>
+
+        <!-- 👉 TIẾP -->
+        <div class="album-btn">
+            <button onclick="location.href='letter.html'">
+                Đọc thư anh viết ✉️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 🔍 MODAL -->
+<div class="modal" id="modal" onclick="closeImg()">
+    <img id="modalImg">
+</div>
+
+<script src="effects.js"></script>
+
+<script>
+function openImg(el) {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalImg").src = el.src;
+}
+function closeImg() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Merry Christmas My Love 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+    color: white;
+}
+
+/* VIDEO NỀN */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    filter: brightness(0.6);
+}
+
+/* LỚP TUYẾT */
+.snow::before {
+    content: '';
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: url("https://i.imgur.com/9QZ7P9G.png");
+    background-size: 300px;
+    animation: snow 20s linear infinite;
+    opacity: 0.6;
+    z-index: -2;
+}
+
+@keyframes snow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(50%); }
+}
+
+/* CONTAINER */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255,255,255,0.12);
+    padding: 40px 60px;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 30px rgba(255,0,0,0.4);
+    animation: fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* TIÊU ĐỀ */
+.container h1 {
+    font-size: 3em;
+    color: #ff4d6d;
+    text-shadow: 0 0 15px #ff758f;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d6d; }
+    to { text-shadow: 0 0 25px #ffb3c1; }
+}
+
+/* CHỮ */
+.container p {
+    margin: 20px 0;
+    font-size: 1.3em;
+    line-height: 1.6;
+}
+
+/* NÚT */
+button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4d6d, #ff9a9e);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,77,109,0.8);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,150,150,1);
+}
+
+/* TRÁI TIM BAY */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+</style>
+<body>
+
+<audio autoplay loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<video id="introVideo" class="bg-video" autoplay muted playsinline>
+    <source src="tree.mp4" type="video/mp4">
+</video> 
+
+<div class="snow"></div>
+<div class="falling-images"></div>
+
+<div class="container hidden" id="content" style="opacity:0; visibility:hidden;">
+    <h1>Merry Christmas Em Yêu 🎄❤️</h1>
+    <p>Giáng sinh này tuy xa nhau<br>Nhưng tình yêu anh vẫn ở đây</p>
+
+    <button onclick="location.href='day.html'">
+        Xem kỷ niệm của tụi mình 💕
+    </button>
+</div>
+
+
+
+<script src="effects.js"></script>
+</body>
+</html>
