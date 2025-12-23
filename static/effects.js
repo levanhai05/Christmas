@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (imgContainer) {
         for (let i = 1; i <= 10; i++) {
             const img = document.createElement("img");
-            img.src = `img${i}.jpg`;
+            img.src = `img/img${i}.jpg`;
             img.style.left = Math.random() * 100 + "vw";
             img.style.animationDuration = Math.random() * 6 + 6 + "s";
             img.style.opacity = 0.85;

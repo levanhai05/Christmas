@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Lời hứa 💍</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="static/style.css">
 </head>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
@@ -192,17 +192,17 @@ body.promise button:hover{
 <body>
 
 <audio autoplay loop>
-    <source src="christmas.mp3">
+    <source src="mp3/christmas.mp3">
 </audio>
 
 <div class="snow"></div>
 <div class="falling-images"></div>
 <video id="introVideo" class="bg-video" autoplay muted playsinline>
-    <source src="tree2.mp4" type="video/mp4">
+    <source src="mp4/tree2.mp4" type="video/mp4">
 </video>
 <div class="container video-box">
     <video class="box-video" autoplay muted loop playsinline>
-        <source src="tree2.mp4" type="video/mp4">
+        <source src="mp4/tree2.mp4" type="video/mp4">
     </video>
 
     <div class="box-content">
@@ -239,6 +239,6 @@ function createItem(){
 setInterval(createItem, 300);
 
 </script>
-<script src="effects.js"></script>
+<script src="static/effects.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Album của chúng ta 📸</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="static/style.css">
 
 <style>
 /* ===== NỀN GIÁNG SINH ===== */
@@ -155,10 +155,10 @@ body {
 
 <!-- 🎵 NHẠC -->
 <audio autoplay loop>
-    <source src="christmas.mp3" type="audio/mpeg">
+    <source src="mp3/christmas.mp3" type="audio/mpeg">
 </audio>
  <video class="bg-video" autoplay loop muted playsinline>
-    <source src="tree7.mp4" type="video/mp4">
+    <source src="mp4/tree7.mp4" type="video/mp4">
 </video>
 <!-- ❄️ HIỆU ỨNG -->
 <div class="snow"></div>
@@ -167,7 +167,7 @@ body {
 <div class="container">
     <div class="album-wrap">
            <video class="bg-video" autoplay loop muted playsinline>
-    <source src="tree6.mp4" type="video/mp4">
+    <source src="mp4/tree6.mp4" type="video/mp4">
 </video>
         <h1 class="album-title">Những khoảnh khắc bên nhau 💕</h1>
         <p style="margin-top:15px;font-size:1.2em;color:#ffd6e5">
@@ -180,10 +180,10 @@ body {
         <!-- 📸 ALBUM -->
         <div class="album-3d">
             <div class="album-3d-inner">
-                <img src="img7.jpg" onclick="openImg(this)">
-                <img src="img9.jpg" onclick="openImg(this)">
-                <img src="img8.jpg" onclick="openImg(this)">
-                <img src="img10.jpg" onclick="openImg(this)">
+                <img src="img/img7.jpg" onclick="openImg(this)">
+                <img src="img/img9.jpg" onclick="openImg(this)">
+                <img src="img/img8.jpg" onclick="openImg(this)">
+                <img src="img/img10.jpg" onclick="openImg(this)">
             </div>
         </div>
 
@@ -201,7 +201,7 @@ body {
     <img id="modalImg">
 </div>
 
-<script src="effects.js"></script>
+<script src="static/effects.js"></script>
 
 <script>
 function openImg(el) {
